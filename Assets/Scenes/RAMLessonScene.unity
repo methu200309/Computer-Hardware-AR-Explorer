@@ -519,7 +519,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'What is RAM?
 
-    
+
 
     RAM (Random Access Memory) is the
 
@@ -619,6 +619,7 @@ GameObject:
   - component: {fileID: 549728489}
   - component: {fileID: 549728488}
   - component: {fileID: 549728487}
+  - component: {fileID: 549728491}
   m_Layer: 5
   m_Name: RAMLessonCanvas
   m_TagString: Untagged
@@ -714,6 +715,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &549728491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549728486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e472d51d3a460648a1c9f9a279ef5dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneNavigation
 --- !u!1 &983170301
 GameObject:
   m_ObjectHideFlags: 0
@@ -1012,7 +1025,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1193303888}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 549728491}
+        m_TargetAssemblyTypeName: SceneNavigation, Assembly-CSharp
+        m_MethodName: OpenLearningScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1193303888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1339,7 +1364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2349978338648846415, guid: 34d98432a164c1d44bba8a93f51fbe2c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2349978338648846415, guid: 34d98432a164c1d44bba8a93f51fbe2c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1380,8 +1405,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9011200949505840646, guid: 34d98432a164c1d44bba8a93f51fbe2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 774641664609934128}
   m_SourcePrefab: {fileID: 100100000, guid: 34d98432a164c1d44bba8a93f51fbe2c, type: 3}
+--- !u!1 &774641664609934127 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9011200949505840646, guid: 34d98432a164c1d44bba8a93f51fbe2c, type: 3}
+  m_PrefabInstance: {fileID: 774641664609934126}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &774641664609934128
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774641664609934127}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8ea4213644fc1e84fac4d9164e1eaeac, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -4,13 +4,21 @@ using UnityEngine.SceneManagement;
 
 public class SceneNavigation : MonoBehaviour
 {
+    // Open Home Scene
+    public void OpenHomeScene()
+    {
+        SceneManager.LoadScene("HomeScene");
+    }
+
+    // Open Learning Scene
     public void OpenLearningScene()
     {
         SceneManager.LoadScene("LearningScene");
     }
 
-    public void OpenHomeScene()
+    // Open Pre-Quiz Scene
+    public void OpenPreQuizScene()
     {
-        SceneManager.LoadScene("HomeScene");
+        SceneManager.LoadScene("PreQuizScene");
     }
 }

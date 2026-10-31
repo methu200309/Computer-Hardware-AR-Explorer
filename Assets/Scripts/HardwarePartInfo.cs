@@ -4,28 +4,32 @@ using TMPro;
 
 public class HardwarePartInfo : MonoBehaviour
 {
+    [Header("Info Panel")]
     public GameObject infoPanel;
+    public GameObject infoBackButton;
     public TMP_Text partTitleText;
     public TMP_Text partDescriptionText;
 
+    [Header("Main Lesson UI")]
     public GameObject cpuLessonTitle;
     public GameObject cpuDescription;
     public GameObject cpuFunctions;
     public GameObject mainBackButton;
     public GameObject partButtonsGroup;
 
+    [Header("Part Information")]
     public string partTitle;
 
     [TextArea(3, 5)]
     public string partDescription;
 
-    // Click on a 3D hardware part
+    // Called when a 3D hardware part is clicked
     private void OnMouseDown()
     {
         ShowPartInfo();
     }
 
-    // Called by UI buttons
+    // Called when a part button is clicked
     public void ShowPartInfo()
     {
         if (infoPanel == null ||
@@ -38,7 +42,7 @@ public class HardwarePartInfo : MonoBehaviour
             return;
         }
 
-        // Hide main lesson elements
+        // Hide main lesson UI
         if (cpuLessonTitle != null)
             cpuLessonTitle.SetActive(false);
 
@@ -54,19 +58,30 @@ public class HardwarePartInfo : MonoBehaviour
         if (partButtonsGroup != null)
             partButtonsGroup.SetActive(false);
 
-        // Show selected part information
+        // Update selected part information
         partTitleText.text = partTitle;
         partDescriptionText.text = partDescription;
 
+        // Show information panel
         infoPanel.SetActive(true);
+
+        // Show small BACK button
+        if (infoBackButton != null)
+            infoBackButton.SetActive(true);
     }
 
-    // Return to main lesson view
+    // Called when the info BACK button is clicked
     public void BackToMainView()
     {
+        // Hide information panel
         if (infoPanel != null)
             infoPanel.SetActive(false);
 
+        // Hide small BACK button
+        if (infoBackButton != null)
+            infoBackButton.SetActive(false);
+
+        // Restore main lesson UI
         if (cpuLessonTitle != null)
             cpuLessonTitle.SetActive(true);
 

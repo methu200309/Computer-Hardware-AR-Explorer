@@ -21,4 +21,10 @@ public class SceneNavigation : MonoBehaviour
     {
         SceneManager.LoadScene("PreQuizScene");
     }
+
+    // Open Post-Quiz Scene
+    public void OpenPostQuizScene()
+    {
+        SceneManager.LoadScene("PostQuizScene");
+    }
 }

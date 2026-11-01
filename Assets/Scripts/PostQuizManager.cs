@@ -21,7 +21,13 @@ public class PostQuizManager : MonoBehaviour
         "Why does a computer need RAM?",
         "What connects the CPU, RAM, and other components?",
         "Which component stores data temporarily?",
-        "What is the main role of the CPU?"
+        "What is the main role of the CPU?",
+
+        "Which component processes graphics and visual data?",
+        "What is the main purpose of VRAM?",
+        "What helps prevent a graphics card from overheating?",
+        "Which task is commonly performed by a GPU?",
+        "What does the GPU chip mainly do?"
     };
 
     private string[,] answers =
@@ -55,19 +61,56 @@ public class PostQuizManager : MonoBehaviour
             "Store files permanently",
             "Display images",
             "Supply electrical power"
+        },
+        {
+            "Hard Drive",
+            "Power Supply",
+            "GPU",
+            "Keyboard"
+        },
+        {
+            "Store graphics data and textures",
+            "Provide internet access",
+            "Cool the CPU",
+            "Store printed documents"
+        },
+        {
+            "USB Ports",
+            "Cooling Fans",
+            "RAM Slots",
+            "HDMI Cable"
+        },
+        {
+            "Printing documents",
+            "Typing text",
+            "Storing files permanently",
+            "Rendering 3D graphics"
+        },
+        {
+            "Supply power to the monitor",
+            "Process visual information",
+            "Connect the keyboard",
+            "Store operating system files"
         }
     };
 
-    // Correct answers: A, C, B, D, A
-    private int[] correctAnswers = { 0, 2, 1, 3, 0 };
+    // Correct answers: A, C, B, D, A, C, A, B, D, B
+    private int[] correctAnswers =
+    {
+        0, 2, 1, 3, 0,
+        2, 0, 1, 3, 1
+    };
 
     private int currentQuestion = 0;
     private int selectedAnswer = -1;
     private int score = 0;
     private bool answerSubmitted = false;
 
-    private Color normalColor = new Color32(28, 100, 170, 255);
-    private Color selectedColor = new Color32(0, 170, 200, 255);
+    private Color normalColor =
+        new Color32(28, 100, 170, 255);
+
+    private Color selectedColor =
+        new Color32(0, 170, 200, 255);
 
     void Start()
     {
@@ -104,13 +147,15 @@ public class PostQuizManager : MonoBehaviour
             answerButtons[i].gameObject.SetActive(true);
             answerButtons[i].interactable = true;
 
-            answerButtons[i].GetComponentInChildren<TMP_Text>().text =
+            answerButtons[i]
+                .GetComponentInChildren<TMP_Text>().text =
                 ((char)('A' + i)) + ". " +
                 answers[currentQuestion, i];
 
             answerButtons[i].image.color = normalColor;
 
             answerButtons[i].onClick.RemoveAllListeners();
+
             answerButtons[i].onClick.AddListener(
                 () => SelectAnswer(answerIndex)
             );
@@ -193,7 +238,8 @@ public class PostQuizManager : MonoBehaviour
         questionNumberText.text = "POST-QUIZ COMPLETED";
 
         questionText.text =
-            "Your Final Score: " + score + " / " + questions.Length;
+            "Your Final Score: " + score +
+            " / " + questions.Length;
 
         feedbackText.text = "";
 

@@ -26,5 +26,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PostQuizScene.unity
     guid: 330d7b8ade12e674484dfbe5ec916890
+  - enabled: 1
+    path: Assets/Scenes/GPULessonScene 1.unity
+    guid: d7536feae2f54f94ea9c8ecd0f9c088f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

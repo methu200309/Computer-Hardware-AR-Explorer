@@ -27,4 +27,10 @@ public class SceneNavigation : MonoBehaviour
     {
         SceneManager.LoadScene("PostQuizScene");
     }
+
+    // Open GPU Lesson Scene
+    public void OpenGPULessonScene()
+    {
+        SceneManager.LoadScene("GPULessonScene 1");
+    }
 }

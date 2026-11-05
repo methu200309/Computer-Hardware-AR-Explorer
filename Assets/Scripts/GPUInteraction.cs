@@ -1,123 +1,59 @@
 
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEditor;
+using System.IO;
 
-public class GPUInteraction : MonoBehaviour
+public static class RoundedSpriteGenerator
 {
-    public float rotationSpeed = 0.3f;
-    public float zoomAmount = 0.15f;
-    public float minScale = 0.5f;
-    public float maxScale = 1.8f;
-
-    private GPURotation autoRotation;
-    private bool isDragging = false;
-    private Vector2 lastPointerPosition;
-
-    void Start()
+    [MenuItem("Tools/Generate Rounded UI Sprite")]
+    public static void Generate()
     {
-        autoRotation = GetComponent<GPURotation>();
+        int size = 256;
+        float radius = 40f;
 
-        // Start with automatic rotation disabled
-        if (autoRotation != null)
-            autoRotation.enabled = false;
-    }
-
-    void Update()
-    {
-        // Phone touch rotation
-        if (Input.touchCount > 0)
-        {
-            Touch touch = Input.GetTouch(0);
-
-            if (touch.phase == TouchPhase.Began)
-            {
-                isDragging =
-                    EventSystem.current == null ||
-                    !EventSystem.current.IsPointerOverGameObject(
-                        touch.fingerId);
-
-                lastPointerPosition = touch.position;
-            }
-            else if (touch.phase == TouchPhase.Moved &&
-                     isDragging)
-            {
-                RotateModel(touch.position);
-            }
-            else if (touch.phase == TouchPhase.Ended ||
-                     touch.phase == TouchPhase.Canceled)
-            {
-                isDragging = false;
-            }
-
-            return;
-        }
-
-        // Mouse rotation in Unity Editor
-        if (Input.GetMouseButtonDown(0))
-        {
-            isDragging =
-                EventSystem.current == null ||
-                !EventSystem.current.IsPointerOverGameObject();
-
-            lastPointerPosition = Input.mousePosition;
-        }
-
-        if (Input.GetMouseButton(0) && isDragging)
-        {
-            RotateModel(Input.mousePosition);
-        }
-
-        if (Input.GetMouseButtonUp(0))
-        {
-            isDragging = false;
-        }
-    }
-
-    void RotateModel(Vector2 currentPosition)
-    {
-        Vector2 delta =
-            currentPosition - lastPointerPosition;
-
-        transform.Rotate(
-            Vector3.up,
-            -delta.x * rotationSpeed,
-            Space.World
+        Texture2D texture = new Texture2D(
+            size, size, TextureFormat.RGBA32, false
         );
 
-        transform.Rotate(
-            Vector3.right,
-            delta.y * rotationSpeed,
-            Space.World
-        );
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float cx = Mathf.Clamp(x, radius, size - radius);
+                float cy = Mathf.Clamp(y, radius, size - radius);
 
-        lastPointerPosition = currentPosition;
-    }
+                float distance = Vector2.Distance(
+                    new Vector2(x, y),
+                    new Vector2(cx, cy)
+                );
 
-    public void ZoomIn()
-    {
-        ChangeScale(zoomAmount);
-    }
+                float alpha = Mathf.Clamp01(radius - distance + 0.5f);
+                texture.SetPixel(x, y, new Color(1, 1, 1, alpha));
+            }
+        }
 
-    public void ZoomOut()
-    {
-        ChangeScale(-zoomAmount);
-    }
+        texture.Apply();
 
-    void ChangeScale(float amount)
-    {
-        float newScale = Mathf.Clamp(
-            transform.localScale.x + amount,
-            minScale,
-            maxScale
-        );
+        string path = "Assets/UISprites/RoundedCard.png";
+        File.WriteAllBytes(path, texture.EncodeToPNG());
 
-        transform.localScale =
-            Vector3.one * newScale;
-    }
+        Object.DestroyImmediate(texture);
+        AssetDatabase.Refresh();
 
-    public void ToggleAutoRotation()
-    {
-        if (autoRotation != null)
-            autoRotation.enabled = !autoRotation.enabled;
+        TextureImporter importer =
+            AssetImporter.GetAtPath(path) as TextureImporter;
+
+        if (importer != null)
+        {
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.alphaIsTransparency = true;
+            importer.spriteBorder = new Vector4(
+                radius, radius, radius, radius
+            );
+            importer.SaveAndReimport();
+        }
+
+        Debug.Log("RoundedCard.png generated successfully!");
     }
 }

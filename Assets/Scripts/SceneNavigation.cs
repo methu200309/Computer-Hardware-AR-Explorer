@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -32,5 +31,11 @@ public class SceneNavigation : MonoBehaviour
     public void OpenGPULessonScene()
     {
         SceneManager.LoadScene("GPULessonScene 1");
+    }
+
+    // Open Settings Scene
+    public void OpenSettingsScene()
+    {
+        SceneManager.LoadScene("SettingsScene");
     }
 }

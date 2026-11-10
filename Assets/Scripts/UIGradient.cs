@@ -5,8 +5,8 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Graphic))]
 public class UIGradient : BaseMeshEffect
 {
-    public Color topColor = new Color32(18, 77, 128, 255);
-    public Color bottomColor = new Color32(6, 24, 45, 255);
+    public Color topColor = new Color32(73, 211, 247, 255);
+    public Color bottomColor = new Color32(8, 121, 178, 255);
 
     public override void ModifyMesh(VertexHelper vh)
     {
@@ -18,15 +18,18 @@ public class UIGradient : BaseMeshEffect
         float minY = float.MaxValue;
         float maxY = float.MinValue;
 
+        // Find the top and bottom positions
         for (int i = 0; i < vh.currentVertCount; i++)
         {
             vh.PopulateUIVertex(ref vertex, i);
+
             minY = Mathf.Min(minY, vertex.position.y);
             maxY = Mathf.Max(maxY, vertex.position.y);
         }
 
         float height = Mathf.Max(0.0001f, maxY - minY);
 
+        // Apply gradient to UI vertices
         for (int i = 0; i < vh.currentVertCount; i++)
         {
             vh.PopulateUIVertex(ref vertex, i);
@@ -41,14 +44,31 @@ public class UIGradient : BaseMeshEffect
                 t
             );
 
-            vertex.color = new Color(
-                vertex.color.r * gradientColor.r,
-                vertex.color.g * gradientColor.g,
-                vertex.color.b * gradientColor.b,
-                vertex.color.a * gradientColor.a
-            );
+            vertex.color = gradientColor;
 
             vh.SetUIVertex(vertex, i);
+        }
+    }
+
+    // Update the UI when colors change
+    public void SetGradient(Color top, Color bottom)
+    {
+        topColor = top;
+        bottomColor = bottom;
+
+        if (graphic != null)
+        {
+            graphic.SetVerticesDirty();
+        }
+    }
+
+    protected override void OnValidate()
+    {
+        base.OnValidate();
+
+        if (graphic != null)
+        {
+            graphic.SetVerticesDirty();
         }
     }
 }

@@ -36,4 +36,7 @@ EditorBuildSettings:
     path: Assets/Scenes/ComponentsMenuScene.unity
     guid: 6a7349c90f2dd7747a250bc9d441b664
   m_configObjects:
+    UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 2327416a295370d428aa9e325ca60061, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 4e5cc8073a0b39e4b981851953017934, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 30ead648c7d25d44cad8342957002371, type: 2}

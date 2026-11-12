@@ -5,16 +5,29 @@ using UnityEngine.EventSystems;
 
 public class CPUTabManager : MonoBehaviour
 {
+    [Header("Tab Buttons")]
     public Button[] tabButtons;
     public UIGradient[] tabGradients;
 
+    [Header("Content Panels")]
+    public GameObject overviewContentPanel;
+    public GameObject functionsContentPanel;
+    public GameObject partsContentPanel;
+    public GameObject applicationsContentPanel;
+
     [Header("Selected Tab Colors")]
-    public Color activeTopColor = new Color32(73, 230, 247, 255);
-    public Color activeBottomColor = new Color32(8, 121, 178, 255);
+    public Color activeTopColor =
+        new Color32(73, 230, 247, 255);
+
+    public Color activeBottomColor =
+        new Color32(8, 121, 178, 255);
 
     [Header("Normal and Hover Colors")]
-    public Color normalColor = new Color32(16, 44, 73, 255);
-    public Color hoverColor = new Color32(30, 110, 150, 255);
+    public Color normalColor =
+        new Color32(16, 44, 73, 255);
+
+    public Color hoverColor =
+        new Color32(30, 110, 150, 255);
 
     private int activeTab = 0;
 
@@ -27,7 +40,8 @@ public class CPUTabManager : MonoBehaviour
             if (tabButtons[i] == null)
                 continue;
 
-            tabButtons[i].transition = Selectable.Transition.None;
+            tabButtons[i].transition =
+                Selectable.Transition.None;
 
             tabButtons[i].onClick.AddListener(
                 () => SelectTab(index)
@@ -37,13 +51,22 @@ public class CPUTabManager : MonoBehaviour
                 tabButtons[i].GetComponent<EventTrigger>();
 
             if (trigger == null)
-                trigger = tabButtons[i].gameObject.AddComponent<EventTrigger>();
+            {
+                trigger = tabButtons[i].gameObject
+                    .AddComponent<EventTrigger>();
+            }
 
-            AddEvent(trigger, EventTriggerType.PointerEnter,
-                () => OnHover(index));
+            AddEvent(
+                trigger,
+                EventTriggerType.PointerEnter,
+                () => OnHover(index)
+            );
 
-            AddEvent(trigger, EventTriggerType.PointerExit,
-                () => OnExit(index));
+            AddEvent(
+                trigger,
+                EventTriggerType.PointerExit,
+                () => OnExit(index)
+            );
         }
 
         SelectTab(0);
@@ -54,10 +77,14 @@ public class CPUTabManager : MonoBehaviour
         EventTriggerType eventType,
         UnityEngine.Events.UnityAction action)
     {
-        EventTrigger.Entry entry = new EventTrigger.Entry();
+        EventTrigger.Entry entry =
+            new EventTrigger.Entry();
+
         entry.eventID = eventType;
 
-        entry.callback.AddListener((data) => action());
+        entry.callback.AddListener(
+            (data) => action()
+        );
 
         trigger.triggers.Add(entry);
     }
@@ -69,10 +96,24 @@ public class CPUTabManager : MonoBehaviour
 
         activeTab = index;
 
+        // Update tab colors
         for (int i = 0; i < tabButtons.Length; i++)
         {
             UpdateTab(i, i == activeTab);
         }
+
+        // Show only the selected content panel
+        if (overviewContentPanel != null)
+            overviewContentPanel.SetActive(index == 0);
+
+        if (functionsContentPanel != null)
+            functionsContentPanel.SetActive(index == 1);
+
+        if (partsContentPanel != null)
+            partsContentPanel.SetActive(index == 2);
+
+        if (applicationsContentPanel != null)
+            applicationsContentPanel.SetActive(index == 3);
     }
 
     void UpdateTab(int index, bool selected)
@@ -80,15 +121,19 @@ public class CPUTabManager : MonoBehaviour
         if (tabButtons[index] == null)
             return;
 
-        Image image = tabButtons[index].GetComponent<Image>();
+        Image image =
+            tabButtons[index].GetComponent<Image>();
 
         if (image == null)
             return;
 
         UIGradient gradient = null;
 
-        if (index < tabGradients.Length)
+        if (tabGradients != null &&
+            index < tabGradients.Length)
+        {
             gradient = tabGradients[index];
+        }
 
         if (selected)
         {
@@ -97,6 +142,7 @@ public class CPUTabManager : MonoBehaviour
             if (gradient != null)
             {
                 gradient.enabled = true;
+
                 gradient.SetGradient(
                     activeTopColor,
                     activeBottomColor
@@ -119,7 +165,11 @@ public class CPUTabManager : MonoBehaviour
         if (index == activeTab)
             return;
 
-        Image image = tabButtons[index].GetComponent<Image>();
+        if (tabButtons[index] == null)
+            return;
+
+        Image image =
+            tabButtons[index].GetComponent<Image>();
 
         if (image != null)
         {
@@ -133,7 +183,11 @@ public class CPUTabManager : MonoBehaviour
         if (index == activeTab)
             return;
 
-        Image image = tabButtons[index].GetComponent<Image>();
+        if (tabButtons[index] == null)
+            return;
+
+        Image image =
+            tabButtons[index].GetComponent<Image>();
 
         if (image != null)
         {

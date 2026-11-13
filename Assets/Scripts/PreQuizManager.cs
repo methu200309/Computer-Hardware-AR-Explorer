@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 public class PreQuizManager : MonoBehaviour
 {
@@ -15,101 +16,104 @@ public class PreQuizManager : MonoBehaviour
     public TMP_Text feedbackText;
     public Button backToLearningButton;
 
+    [Header("Progress Bar")]
+    public QuizProgressBar progressBar;
+
+    [Header("Answer Colors")]
+    public Color normalColor = new Color32(30, 83, 130, 255);
+    public Color hoverColor = new Color32(39, 141, 194, 255);
+    public Color selectedColor = new Color32(25, 216, 244, 255);
+    public Color correctColor = new Color32(23, 106, 81, 255);
+    public Color incorrectColor = new Color32(148, 59, 74, 255);
+
     private string[] questions =
     {
-        "What is the main function of a CPU?",
-        "What is RAM used for?",
-        "What is the main purpose of a motherboard?",
-        "Which component is known as the brain of the computer?",
-        "What happens to RAM data when the computer is turned off?",
-
-        "What does GPU stand for?",
-        "What is the main function of a GPU?",
-        "What is VRAM used for in a graphics card?",
-        "Why does a GPU have cooling fans?",
-        "Which computer component is mainly responsible for rendering 3D graphics?"
+        "Why is cache memory used in a CPU?",
+        "What is the main advantage of a multi-core processor?",
+        "Why is RAM classified as volatile memory?",
+        "What is the main function of the memory controller?",
+        "What is the primary role of the motherboard chipset?",
+        "Why is a dedicated GPU useful for 3D rendering?",
+        "What can happen when GPU VRAM is insufficient for a graphics workload?",
+        "Why are SSDs generally faster than traditional HDDs for random data access?",
+        "What is the purpose of the 80 PLUS efficiency certification for a PSU?",
+        "What is a likely consequence of using an underpowered PSU?"
     };
 
     private string[,] answers =
     {
         {
-            "Process instructions and data",
-            "Store files permanently",
-            "Display images on screen",
-            "Connect to the internet"
+            "To store files permanently",
+            "To reduce the time needed to access frequently used data",
+            "To increase the monitor resolution",
+            "To replace the operating system"
         },
         {
-            "Print documents",
-            "Provide power",
-            "Store temporary data",
-            "Display videos"
+            "It increases hard disk capacity",
+            "It eliminates the need for RAM",
+            "It allows multiple processing tasks to run concurrently",
+            "It automatically increases internet speed"
         },
         {
-            "Store photos",
-            "Connect computer components",
-            "Play sounds",
-            "Cool the CPU"
+            "Its data is lost when power is removed",
+            "It can only store graphics",
+            "It permanently stores the operating system",
+            "It cannot be modified"
         },
         {
-            "RAM",
-            "Hard Drive",
-            "Monitor",
-            "CPU"
+            "To control screen brightness",
+            "To manage data transfers between the processor and main memory",
+            "To cool the motherboard",
+            "To store BIOS passwords"
         },
         {
-            "It is saved permanently",
-            "It is lost",
-            "It is printed",
-            "It moves to the monitor"
+            "To render 3D images",
+            "To store application files",
+            "To manage communication and connectivity among supported hardware components",
+            "To convert AC power into DC power"
         },
         {
-            "General Processing Unit",
-            "Graphics Processing Unit",
-            "Global Processing Unit",
-            "Graphics Power Unit"
+            "It replaces all CPU instructions",
+            "It permanently stores textures",
+            "It prevents all overheating",
+            "It performs many graphics computations in parallel"
         },
         {
-            "Store documents permanently",
-            "Connect to the internet",
-            "Process graphics and visual data",
-            "Supply power to the computer"
+            "The CPU stops functioning permanently",
+            "Performance may decrease because data must be transferred from slower memory",
+            "The monitor resolution always increases",
+            "The motherboard automatically adds more VRAM"
         },
         {
-            "Store graphics data and textures",
-            "Cool the graphics card",
-            "Connect external devices",
-            "Provide electricity to the GPU"
+            "They use more cooling fans",
+            "They require a dedicated graphics card",
+            "They have no mechanical read/write head movement",
+            "They store all data in CPU registers"
         },
         {
-            "To increase storage capacity",
-            "To store images",
-            "To connect the monitor",
-            "To prevent overheating"
+            "To indicate its electrical conversion efficiency at specified loads",
+            "To guarantee a particular gaming frame rate",
+            "To measure SSD read speed",
+            "To indicate the number of CPU cores"
         },
         {
-            "RAM",
-            "Hard Drive",
-            "GPU",
-            "Power Supply"
+            "RAM capacity automatically doubles",
+            "The GPU becomes more efficient",
+            "The SSD gains extra storage",
+            "The computer may become unstable or shut down under heavy load"
         }
     };
 
     private int[] correctAnswers =
     {
-        0, 2, 1, 3, 1,
-        1, 2, 0, 3, 2
+        1, 2, 0, 1, 2,
+        3, 1, 2, 0, 3
     };
 
     private int currentQuestion = 0;
     private int selectedAnswer = -1;
     private int score = 0;
     private bool answerSubmitted = false;
-
-    private Color normalColor =
-        new Color32(28, 100, 170, 255);
-
-    private Color selectedColor =
-        new Color32(0, 170, 200, 255);
 
     void Start()
     {
@@ -137,23 +141,29 @@ public class PreQuizManager : MonoBehaviour
         nextButton.gameObject.SetActive(false);
         backToLearningButton.gameObject.SetActive(false);
 
+        if (progressBar != null)
+        {
+            progressBar.UpdateProgress(currentQuestion + 1);
+        }
+
         for (int i = 0; i < answerButtons.Length; i++)
         {
             int answerIndex = i;
 
-            answerButtons[i].gameObject.SetActive(true);
-            answerButtons[i].interactable = true;
+            Button button = answerButtons[i];
 
-            answerButtons[i]
-                .GetComponentInChildren<TMP_Text>().text =
+            button.gameObject.SetActive(true);
+            button.interactable = true;
+
+            button.GetComponentInChildren<TMP_Text>().text =
                 ((char)('A' + i)) + ". " +
                 answers[currentQuestion, i];
 
-            answerButtons[i].image.color = normalColor;
+            SetButtonColor(button, normalColor, hoverColor);
 
-            answerButtons[i].onClick.RemoveAllListeners();
+            button.onClick.RemoveAllListeners();
 
-            answerButtons[i].onClick.AddListener(
+            button.onClick.AddListener(
                 () => SelectAnswer(answerIndex)
             );
         }
@@ -167,10 +177,27 @@ public class PreQuizManager : MonoBehaviour
 
         for (int i = 0; i < answerButtons.Length; i++)
         {
-            answerButtons[i].image.color =
-                (i == selectedAnswer)
-                ? selectedColor
-                : normalColor;
+            if (i == selectedAnswer)
+            {
+                SetButtonColor(
+                    answerButtons[i],
+                    selectedColor,
+                    selectedColor
+                );
+            }
+            else
+            {
+                SetButtonColor(
+                    answerButtons[i],
+                    normalColor,
+                    hoverColor
+                );
+            }
+        }
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
         }
     }
 
@@ -181,27 +208,59 @@ public class PreQuizManager : MonoBehaviour
         if (selectedAnswer == -1)
         {
             feedbackText.color = Color.white;
-            feedbackText.text = "Please select an answer.";
+            feedbackText.text = "Please select an answer!";
             return;
         }
 
         answerSubmitted = true;
 
-        if (selectedAnswer == correctAnswers[currentQuestion])
+        int correctIndex = correctAnswers[currentQuestion];
+
+        if (selectedAnswer == correctIndex)
         {
             score++;
             feedbackText.text = "Correct Answer!";
-            feedbackText.color = Color.green;
+            feedbackText.color = new Color32(65, 220, 150, 255);
         }
         else
         {
-            feedbackText.text = "Incorrect Answer!";
-            feedbackText.color = Color.red;
+            string correctOption =
+                ((char)('A' + correctIndex)).ToString();
+
+            feedbackText.text =
+                "Incorrect! Correct Answer: " + correctOption;
+
+            feedbackText.color = new Color32(255, 130, 145, 255);
         }
 
-        foreach (Button button in answerButtons)
+        for (int i = 0; i < answerButtons.Length; i++)
         {
-            button.interactable = false;
+            if (i == correctIndex)
+            {
+                SetButtonColor(
+                    answerButtons[i],
+                    correctColor,
+                    correctColor
+                );
+            }
+            else if (i == selectedAnswer)
+            {
+                SetButtonColor(
+                    answerButtons[i],
+                    incorrectColor,
+                    incorrectColor
+                );
+            }
+            else
+            {
+                SetButtonColor(
+                    answerButtons[i],
+                    normalColor,
+                    normalColor
+                );
+            }
+
+            answerButtons[i].interactable = false;
         }
 
         submitButton.gameObject.SetActive(false);
@@ -245,6 +304,29 @@ public class PreQuizManager : MonoBehaviour
         submitButton.gameObject.SetActive(false);
         nextButton.gameObject.SetActive(false);
         backToLearningButton.gameObject.SetActive(true);
+
+        if (progressBar != null)
+        {
+            progressBar.UpdateProgress(questions.Length);
+        }
+    }
+
+    void SetButtonColor(
+        Button button,
+        Color baseColor,
+        Color highlightedColor
+    )
+    {
+        ColorBlock colors = button.colors;
+
+        colors.normalColor = baseColor;
+        colors.highlightedColor = highlightedColor;
+        colors.selectedColor = baseColor;
+        colors.pressedColor = baseColor;
+        colors.disabledColor = baseColor;
+        colors.colorMultiplier = 1f;
+
+        button.colors = colors;
     }
 
     public void BackToLearning()

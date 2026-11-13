@@ -38,6 +38,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CPULessonScene.unity
     guid: 3756707a10a81834c9423abbdf9492b2
+  - enabled: 1
+    path: Assets/Scenes/GPULessonScene.unity
+    guid: d1ec79c6d1bed0346afff875bb10a573
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 2327416a295370d428aa9e325ca60061, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

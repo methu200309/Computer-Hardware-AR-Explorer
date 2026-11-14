@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
-using UnityEngine.EventSystems;
 
 public class PreQuizManager : MonoBehaviour
 {
@@ -13,268 +12,341 @@ public class PreQuizManager : MonoBehaviour
     public Button[] answerButtons;
     public Button submitButton;
     public Button nextButton;
+    public Button previousButton;
+
+    [Header("Feedback UI")]
+    public GameObject feedbackPanel;
     public TMP_Text feedbackText;
-    public Button backToLearningButton;
+    public TMP_Text explanationText;
 
     [Header("Progress Bar")]
-    public QuizProgressBar progressBar;
+    public RectTransform progressFill;
+    public float progressFullWidth = 320f;
 
     [Header("Answer Colors")]
-    public Color normalColor = new Color32(30, 83, 130, 255);
-    public Color hoverColor = new Color32(39, 141, 194, 255);
-    public Color selectedColor = new Color32(25, 216, 244, 255);
+    public Color normalColor = new Color32(28, 100, 170, 255);
+    public Color hoverColor = new Color32(45, 140, 185, 255);
+    public Color selectedColor = new Color32(0, 210, 235, 255);
     public Color correctColor = new Color32(23, 106, 81, 255);
     public Color incorrectColor = new Color32(148, 59, 74, 255);
+
+    [Header("Quiz Screen Objects")]
+    public GameObject[] quizOnlyObjects;
+
+    [Header("Results Screen")]
+    public GameObject quizResultsPanel;
+    public TMP_Text resultScoreText;
+    public TMP_Text resultPerformanceText;
+    public TMP_Text resultMessageText;
+
+    [Header("Navigation Buttons")]
+    public Button backButton;
+    public Button retryButton;
+    public Button homeButton;
+
+    [Header("Scene Names")]
+    public string learningSceneName = "LearningScene";
+    public string homeSceneName = "HomeScene";
 
     private string[] questions =
     {
         "Why is cache memory used in a CPU?",
-        "What is the main advantage of a multi-core processor?",
-        "Why is RAM classified as volatile memory?",
-        "What is the main function of the memory controller?",
-        "What is the primary role of the motherboard chipset?",
-        "Why is a dedicated GPU useful for 3D rendering?",
-        "What can happen when GPU VRAM is insufficient for a graphics workload?",
-        "Why are SSDs generally faster than traditional HDDs for random data access?",
-        "What is the purpose of the 80 PLUS efficiency certification for a PSU?",
-        "What is a likely consequence of using an underpowered PSU?"
+        "What is the main advantage of a multi-core CPU?",
+        "Why is RAM called volatile memory?",
+        "What is the role of a memory controller?",
+        "What is an important function of a motherboard chipset?",
+        "Why are GPUs effective at graphics processing?",
+        "What may happen when a GPU runs out of available VRAM?",
+        "Why can an SSD access data faster than a traditional HDD?",
+        "What does an 80 PLUS rating indicate about a PSU?",
+        "What can happen if a PSU cannot provide enough power?"
     };
 
     private string[,] answers =
     {
         {
             "To store files permanently",
-            "To reduce the time needed to access frequently used data",
-            "To increase the monitor resolution",
+            "To reduce access time for frequently used data",
+            "To increase monitor resolution",
             "To replace the operating system"
         },
         {
-            "It increases hard disk capacity",
-            "It eliminates the need for RAM",
-            "It allows multiple processing tasks to run concurrently",
-            "It automatically increases internet speed"
+            "It increases hard drive capacity",
+            "It removes the need for RAM",
+            "It allows multiple tasks to run concurrently",
+            "It increases monitor brightness"
         },
         {
-            "Its data is lost when power is removed",
-            "It can only store graphics",
-            "It permanently stores the operating system",
-            "It cannot be modified"
+            "It permanently stores user files",
+            "Its stored data is lost when power is removed",
+            "It does not need electricity",
+            "It only stores graphics"
         },
         {
-            "To control screen brightness",
-            "To manage data transfers between the processor and main memory",
+            "To display images on the monitor",
             "To cool the motherboard",
-            "To store BIOS passwords"
+            "To manage data transfers between CPU and RAM",
+            "To provide internet connectivity"
         },
         {
-            "To render 3D images",
-            "To store application files",
-            "To manage communication and connectivity among supported hardware components",
-            "To convert AC power into DC power"
+            "To store the operating system permanently",
+            "To manage communication and connectivity",
+            "To generate electricity",
+            "To replace the CPU"
         },
         {
-            "It replaces all CPU instructions",
-            "It permanently stores textures",
-            "It prevents all overheating",
-            "It performs many graphics computations in parallel"
+            "They contain mechanical storage disks",
+            "They only execute one instruction at a time",
+            "They have no need for memory",
+            "They perform many graphics calculations in parallel"
         },
         {
-            "The CPU stops functioning permanently",
-            "Performance may decrease because data must be transferred from slower memory",
-            "The monitor resolution always increases",
-            "The motherboard automatically adds more VRAM"
+            "Graphics performance may decrease",
+            "The CPU automatically shuts down",
+            "The monitor gains more resolution",
+            "The SSD loses all stored files"
         },
         {
-            "They use more cooling fans",
-            "They require a dedicated graphics card",
-            "They have no mechanical read/write head movement",
-            "They store all data in CPU registers"
+            "It uses magnetic spinning disks",
+            "It requires more cooling fans",
+            "It accesses data without mechanical moving parts",
+            "It stores data only while powered on"
         },
         {
-            "To indicate its electrical conversion efficiency at specified loads",
-            "To guarantee a particular gaming frame rate",
-            "To measure SSD read speed",
-            "To indicate the number of CPU cores"
+            "The maximum amount of RAM supported",
+            "The tested power conversion efficiency",
+            "The number of CPU cores",
+            "The graphics card performance"
         },
         {
-            "RAM capacity automatically doubles",
-            "The GPU becomes more efficient",
-            "The SSD gains extra storage",
-            "The computer may become unstable or shut down under heavy load"
+            "The computer always runs faster",
+            "Storage capacity increases",
+            "The monitor becomes brighter",
+            "The system may become unstable or shut down"
         }
     };
 
     private int[] correctAnswers =
     {
-        1, 2, 0, 1, 2,
-        3, 1, 2, 0, 3
+        1, 2, 1, 2, 1, 3, 0, 2, 1, 3
+    };
+
+    private string[] explanations =
+    {
+        "Cache stores frequently used data close to the CPU, reducing access time.",
+        "Multiple CPU cores allow tasks to run concurrently, improving multitasking.",
+        "RAM is volatile because its stored data is lost when power is removed.",
+        "A memory controller manages data transfers between the CPU and RAM.",
+        "The chipset manages communication and connectivity between supported components.",
+        "GPUs use parallel processing to perform many graphics calculations efficiently.",
+        "Insufficient VRAM can reduce performance because graphics data may need slower memory.",
+        "SSDs use flash memory and have no mechanical moving parts for data access.",
+        "80 PLUS indicates a PSU meets tested power conversion efficiency requirements.",
+        "An underpowered PSU can cause system instability, crashes, or unexpected shutdowns."
     };
 
     private int currentQuestion = 0;
-    private int selectedAnswer = -1;
     private int score = 0;
-    private bool answerSubmitted = false;
+
+    private int[] selectedAnswers;
+    private bool[] submittedAnswers;
 
     void Start()
     {
         submitButton.onClick.AddListener(SubmitAnswer);
         nextButton.onClick.AddListener(NextQuestion);
-        backToLearningButton.onClick.AddListener(BackToLearning);
+        previousButton.onClick.AddListener(PreviousQuestion);
 
-        ShowQuestion();
+        for (int i = 0; i < answerButtons.Length; i++)
+        {
+            int index = i;
+
+            answerButtons[i].onClick.AddListener(
+                () => SelectAnswer(index)
+            );
+        }
+
+        if (backButton != null)
+        {
+            backButton.onClick.AddListener(GoBack);
+        }
+
+        if (retryButton != null)
+        {
+            retryButton.onClick.AddListener(RetryQuiz);
+        }
+
+        if (homeButton != null)
+        {
+            homeButton.onClick.AddListener(GoHome);
+        }
+
+        RetryQuiz();
     }
 
     void ShowQuestion()
     {
-        selectedAnswer = -1;
-        answerSubmitted = false;
-
         questionText.text = questions[currentQuestion];
 
         questionNumberText.text =
             "Question " + (currentQuestion + 1) +
             " of " + questions.Length;
 
-        feedbackText.text = "";
+        UpdateProgressBar();
 
-        submitButton.gameObject.SetActive(true);
-        nextButton.gameObject.SetActive(false);
-        backToLearningButton.gameObject.SetActive(false);
-
-        if (progressBar != null)
-        {
-            progressBar.UpdateProgress(currentQuestion + 1);
-        }
+        bool submitted = submittedAnswers[currentQuestion];
 
         for (int i = 0; i < answerButtons.Length; i++)
         {
-            int answerIndex = i;
-
             Button button = answerButtons[i];
 
             button.gameObject.SetActive(true);
-            button.interactable = true;
+            button.interactable = !submitted;
 
             button.GetComponentInChildren<TMP_Text>().text =
                 ((char)('A' + i)) + ". " +
                 answers[currentQuestion, i];
 
-            SetButtonColor(button, normalColor, hoverColor);
+            button.transition = Selectable.Transition.ColorTint;
 
-            button.onClick.RemoveAllListeners();
+            ColorBlock colors = button.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = hoverColor;
+            colors.selectedColor = Color.white;
+            colors.pressedColor = hoverColor;
+            colors.disabledColor = Color.white;
+            colors.colorMultiplier = 1f;
 
-            button.onClick.AddListener(
-                () => SelectAnswer(answerIndex)
-            );
+            button.colors = colors;
+            button.image.color = normalColor;
+        }
+
+        RefreshAnswerColors();
+
+        submitButton.gameObject.SetActive(!submitted);
+        feedbackPanel.SetActive(submitted);
+
+        nextButton.gameObject.SetActive(submitted);
+        previousButton.gameObject.SetActive(submitted);
+
+        previousButton.interactable = currentQuestion > 0;
+
+        if (submitted)
+        {
+            ShowFeedback();
         }
     }
 
-    public void SelectAnswer(int answerIndex)
+    void RefreshAnswerColors()
     {
-        if (answerSubmitted) return;
-
-        selectedAnswer = answerIndex;
+        int selected = selectedAnswers[currentQuestion];
+        bool submitted = submittedAnswers[currentQuestion];
 
         for (int i = 0; i < answerButtons.Length; i++)
         {
-            if (i == selectedAnswer)
+            Color color = normalColor;
+
+            if (submitted)
             {
-                SetButtonColor(
-                    answerButtons[i],
-                    selectedColor,
-                    selectedColor
-                );
+                if (i == correctAnswers[currentQuestion])
+                {
+                    color = correctColor;
+                }
+                else if (i == selected)
+                {
+                    color = incorrectColor;
+                }
             }
-            else
+            else if (i == selected)
             {
-                SetButtonColor(
-                    answerButtons[i],
-                    normalColor,
-                    hoverColor
-                );
+                color = selectedColor;
             }
+
+            answerButtons[i].image.color = color;
+        }
+    }
+
+    public void SelectAnswer(int index)
+    {
+        if (submittedAnswers[currentQuestion])
+        {
+            return;
         }
 
-        if (EventSystem.current != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-        }
+        selectedAnswers[currentQuestion] = index;
+        RefreshAnswerColors();
     }
 
     public void SubmitAnswer()
     {
-        if (answerSubmitted) return;
-
-        if (selectedAnswer == -1)
+        if (submittedAnswers[currentQuestion])
         {
-            feedbackText.color = Color.white;
-            feedbackText.text = "Please select an answer!";
             return;
         }
 
-        answerSubmitted = true;
+        int selected = selectedAnswers[currentQuestion];
 
-        int correctIndex = correctAnswers[currentQuestion];
+        if (selected == -1)
+        {
+            feedbackPanel.SetActive(true);
+            feedbackText.text = "Please select an answer.";
+            feedbackText.color = Color.white;
+            explanationText.text = "";
+            return;
+        }
 
-        if (selectedAnswer == correctIndex)
+        submittedAnswers[currentQuestion] = true;
+
+        if (selected == correctAnswers[currentQuestion])
         {
             score++;
-            feedbackText.text = "Correct Answer!";
-            feedbackText.color = new Color32(65, 220, 150, 255);
+        }
+
+        ShowQuestion();
+    }
+
+    void ShowFeedback()
+    {
+        int selected = selectedAnswers[currentQuestion];
+        int correct = correctAnswers[currentQuestion];
+
+        feedbackText.richText = true;
+
+        if (selected == correct)
+        {
+            feedbackText.text =
+                "<color=#00BFA6>Correct Answer!</color>";
+
+            feedbackText.color = Color.white;
         }
         else
         {
-            string correctOption =
-                ((char)('A' + correctIndex)).ToString();
+            char correctLetter = (char)('A' + correct);
 
             feedbackText.text =
-                "Incorrect! Correct Answer: " + correctOption;
+                "<color=#F25F7A>Incorrect!</color>\n" +
+                "<color=#00BFA6>Correct Answer: " +
+                correctLetter + "</color>";
 
-            feedbackText.color = new Color32(255, 130, 145, 255);
+            feedbackText.color = Color.white;
         }
 
-        for (int i = 0; i < answerButtons.Length; i++)
-        {
-            if (i == correctIndex)
-            {
-                SetButtonColor(
-                    answerButtons[i],
-                    correctColor,
-                    correctColor
-                );
-            }
-            else if (i == selectedAnswer)
-            {
-                SetButtonColor(
-                    answerButtons[i],
-                    incorrectColor,
-                    incorrectColor
-                );
-            }
-            else
-            {
-                SetButtonColor(
-                    answerButtons[i],
-                    normalColor,
-                    normalColor
-                );
-            }
+        explanationText.text = explanations[currentQuestion];
 
-            answerButtons[i].interactable = false;
-        }
-
-        submitButton.gameObject.SetActive(false);
-        nextButton.gameObject.SetActive(true);
+        explanationText.color =
+            new Color32(215, 234, 245, 255);
     }
 
     public void NextQuestion()
     {
-        if (!answerSubmitted) return;
-
-        currentQuestion++;
-
-        if (currentQuestion < questions.Length)
+        if (!submittedAnswers[currentQuestion])
         {
+            return;
+        }
+
+        if (currentQuestion < questions.Length - 1)
+        {
+            currentQuestion++;
             ShowQuestion();
         }
         else
@@ -283,54 +355,131 @@ public class PreQuizManager : MonoBehaviour
         }
     }
 
+    public void PreviousQuestion()
+    {
+        if (currentQuestion > 0)
+        {
+            currentQuestion--;
+            ShowQuestion();
+        }
+    }
+
+    void UpdateProgressBar()
+    {
+        if (progressFill == null)
+        {
+            return;
+        }
+
+        float progress =
+            (float)(currentQuestion + 1) / questions.Length;
+
+        progressFill.SetSizeWithCurrentAnchors(
+            RectTransform.Axis.Horizontal,
+            progressFullWidth * progress
+        );
+    }
+
     void ShowResults()
     {
         PlayerPrefs.SetInt("PreQuizScore", score);
         PlayerPrefs.Save();
 
-        questionNumberText.text = "PRE-QUIZ COMPLETED";
+        foreach (GameObject obj in quizOnlyObjects)
+        {
+            if (obj != null)
+            {
+                obj.SetActive(false);
+            }
+        }
 
-        questionText.text =
-            "Your Final Score: " + score +
-            " / " + questions.Length;
-
-        feedbackText.text = "";
+        submitButton.gameObject.SetActive(false);
+        nextButton.gameObject.SetActive(false);
+        previousButton.gameObject.SetActive(false);
+        feedbackPanel.SetActive(false);
 
         foreach (Button button in answerButtons)
         {
             button.gameObject.SetActive(false);
         }
 
-        submitButton.gameObject.SetActive(false);
-        nextButton.gameObject.SetActive(false);
-        backToLearningButton.gameObject.SetActive(true);
-
-        if (progressBar != null)
+        if (quizResultsPanel != null)
         {
-            progressBar.UpdateProgress(questions.Length);
+            quizResultsPanel.SetActive(true);
+        }
+
+        if (resultScoreText != null)
+        {
+            resultScoreText.text =
+                score + " / " + questions.Length;
+        }
+
+        if (resultPerformanceText != null &&
+            resultMessageText != null)
+        {
+            if (score >= 8)
+            {
+                resultPerformanceText.text = "Excellent Work!";
+
+                resultMessageText.text =
+                    "Great job! You have a good understanding " +
+                    "of computer hardware. Keep learning!";
+            }
+            else if (score >= 5)
+            {
+                resultPerformanceText.text = "Good Job!";
+
+                resultMessageText.text =
+                    "Nice effort! Review the lessons to " +
+                    "improve your computer hardware knowledge.";
+            }
+            else
+            {
+                resultPerformanceText.text = "Keep Learning!";
+
+                resultMessageText.text =
+                    "Every attempt helps you improve. " +
+                    "Study the lessons and try again!";
+            }
         }
     }
 
-    void SetButtonColor(
-        Button button,
-        Color baseColor,
-        Color highlightedColor
-    )
+    public void RetryQuiz()
     {
-        ColorBlock colors = button.colors;
+        currentQuestion = 0;
+        score = 0;
 
-        colors.normalColor = baseColor;
-        colors.highlightedColor = highlightedColor;
-        colors.selectedColor = baseColor;
-        colors.pressedColor = baseColor;
-        colors.disabledColor = baseColor;
-        colors.colorMultiplier = 1f;
+        selectedAnswers = new int[questions.Length];
+        submittedAnswers = new bool[questions.Length];
 
-        button.colors = colors;
+        for (int i = 0; i < selectedAnswers.Length; i++)
+        {
+            selectedAnswers[i] = -1;
+        }
+
+        if (quizResultsPanel != null)
+        {
+            quizResultsPanel.SetActive(false);
+        }
+
+        foreach (GameObject obj in quizOnlyObjects)
+        {
+            if (obj != null)
+            {
+                obj.SetActive(true);
+            }
+        }
+
+        ShowQuestion();
     }
 
-    public void BackToLearning()
+    public void GoHome()
     {
-        SceneManager.LoadScene("LearningScene");
+        SceneManager.LoadScene(homeSceneName);
+    }
+
+    public void GoBack()
+    {
+        SceneManager.LoadScene(learningSceneName);
     }
 }

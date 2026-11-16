@@ -19,15 +19,34 @@ public class CPUARPlacement : MonoBehaviour
 
     void Update()
     {
-        // Check whether the screen is touched
-        if (Touchscreen.current == null)
-            return;
+        Vector2 touchPosition;
 
-        if (!Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
-            return;
+        // Android Phone - Screen Touch
+        if (Touchscreen.current != null &&
+            Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+        {
+            touchPosition =
+                Touchscreen.current.primaryTouch.position.ReadValue();
+        }
 
-        Vector2 touchPosition =
-            Touchscreen.current.primaryTouch.position.ReadValue();
+        // Unity Editor - Mouse Click
+        else if (Mouse.current != null &&
+                 Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            touchPosition = Mouse.current.position.ReadValue();
+        }
+
+        else
+        {
+            return;
+        }
+
+        // Check required references
+        if (raycastManager == null || cpuPrefab == null)
+        {
+            Debug.LogWarning("AR references are missing!");
+            return;
+        }
 
         // Find a detected AR plane
         if (raycastManager.Raycast(
@@ -37,8 +56,8 @@ public class CPUARPlacement : MonoBehaviour
         {
             Pose hitPose = hits[0].pose;
 
-            // Place the CPU only once
-            if (placedCPU == null && cpuPrefab != null)
+            // Place CPU only once
+            if (placedCPU == null)
             {
                 placedCPU = Instantiate(
                     cpuPrefab,
@@ -48,6 +67,10 @@ public class CPUARPlacement : MonoBehaviour
 
                 Debug.Log("CPU Model placed successfully!");
             }
+        }
+        else
+        {
+            Debug.Log("No AR plane detected at this position.");
         }
     }
 }

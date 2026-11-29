@@ -6,7 +6,7 @@ public class LessonAudioController : MonoBehaviour
     public void StopAllNarrations()
     {
         LessonNarrationManager[] managers =
-            Object.FindObjectsByType<LessonNarrationManager>(
+            FindObjectsByType<LessonNarrationManager>(
                 FindObjectsInactive.Include,
                 FindObjectsSortMode.None
             );

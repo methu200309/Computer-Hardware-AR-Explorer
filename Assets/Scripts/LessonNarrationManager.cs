@@ -1,12 +1,29 @@
 
 using UnityEngine;
+using TMPro;
+using System;
+
+[Serializable]
+public class SubtitleCue
+{
+    [TextArea(2, 4)]
+    public string text;
+
+    public float startTime;
+    public float endTime;
+}
 
 public class LessonNarrationManager : MonoBehaviour
 {
     public AudioSource narrationAudio;
     public UIGradient speakerGradient;
 
+    [Header("Subtitles")]
+    public TMP_Text subtitleText;
+    public SubtitleCue[] subtitleCues;
+
     private bool wasPlaying;
+    private string currentSubtitle = "";
 
     private readonly Color activeTop =
         new Color32(73, 230, 247, 255);
@@ -20,6 +37,7 @@ public class LessonNarrationManager : MonoBehaviour
     private void Start()
     {
         UpdateSpeakerButton();
+        ClearSubtitle();
     }
 
     private void Update()
@@ -31,6 +49,8 @@ public class LessonNarrationManager : MonoBehaviour
         {
             UpdateSpeakerButton();
         }
+
+        UpdateSubtitle();
     }
 
     public void ToggleNarration()
@@ -57,6 +77,45 @@ public class LessonNarrationManager : MonoBehaviour
         UpdateSpeakerButton();
     }
 
+    private void UpdateSubtitle()
+    {
+        if (subtitleText == null)
+            return;
+
+        if (!narrationAudio.isPlaying)
+        {
+            ClearSubtitle();
+            return;
+        }
+
+        float currentTime = narrationAudio.time;
+
+        foreach (SubtitleCue cue in subtitleCues)
+        {
+            if (currentTime >= cue.startTime &&
+                currentTime < cue.endTime)
+            {
+                if (currentSubtitle != cue.text)
+                {
+                    currentSubtitle = cue.text;
+                    subtitleText.text = cue.text;
+                }
+
+                return;
+            }
+        }
+
+        ClearSubtitle();
+    }
+
+    private void ClearSubtitle()
+    {
+        currentSubtitle = "";
+
+        if (subtitleText != null)
+            subtitleText.text = "";
+    }
+
     private void UpdateSpeakerButton()
     {
         if (narrationAudio == null ||
@@ -76,7 +135,6 @@ public class LessonNarrationManager : MonoBehaviour
             speakerGradient.bottomColor = normalColor;
         }
 
-        // Refresh the gradient
         speakerGradient.enabled = false;
         speakerGradient.enabled = true;
 

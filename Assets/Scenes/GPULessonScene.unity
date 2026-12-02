@@ -3257,6 +3257,143 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 606534441}
   m_CullTransparentMesh: 1
+--- !u!1 &616871576
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 616871579}
+  - component: {fileID: 616871578}
+  - component: {fileID: 616871577}
+  m_Layer: 5
+  m_Name: GPUApplicationSubtitleText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &616871577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616871576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: CPU Narration will appear here...
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 26
+  m_fontSizeBase: 26
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &616871578
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616871576}
+  m_CullTransparentMesh: 1
+--- !u!224 &616871579
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616871576}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.0000143, y: 1.0000143, z: 1.0000143}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1323487254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: -0.00005340576, y: 303.33905}
+  m_SizeDelta: {x: 650, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &650092991
 GameObject:
   m_ObjectHideFlags: 0
@@ -6410,6 +6547,7 @@ RectTransform:
   - {fileID: 421833060}
   - {fileID: 346039812}
   - {fileID: 59218123}
+  - {fileID: 616871579}
   - {fileID: 1834204835}
   - {fileID: 792593470}
   - {fileID: 945736463}
@@ -8626,8 +8764,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LessonNarrationManager
   narrationAudio: {fileID: 1616429994}
   speakerGradient: {fileID: 346039813}
-  subtitleText: {fileID: 0}
-  subtitleCues: []
+  subtitleText: {fileID: 616871577}
+  subtitleCues:
+  - text: Graphics processing units are used in many areas of modern technology
+    startTime: 0
+    endTime: 4
+  - text: First, GPUs are widely used in gaming. They process complex graphics and help games run smoothly with realistic visuals
+    startTime: 4
+    endTime: 11
+  - text: Second, GPUs are used in video editing and animation. They help render high-quality videos and three-dimensional animations faster
+    startTime: 11
+    endTime: 18
+  - text: Third, GPUs are important in artificial intelligence and machine learning. They process large amounts of data and perform complex calculations efficiently
+    startTime: 18
+    endTime: 25
+  - text: GPUs are also used in scientific research, such as weather forecasting, medical imaging, and scientific simulations
+    startTime: 25
+    endTime: 33
+  - text: Another application is three-dimensional modeling and design. Engineers and designers use GPUs to create and display detailed models. Overall, GPUs are essential in gaming, entertainment, education, scientific research, and many other modern applications
+    startTime: 33
+    endTime: 43
 --- !u!82 &1616429994
 AudioSource:
   m_ObjectHideFlags: 0
@@ -11000,7 +11156,28 @@ MonoBehaviour:
   narrationAudio: {fileID: 2136697462}
   speakerGradient: {fileID: 346039813}
   subtitleText: {fileID: 2030936300}
-  subtitleCues: []
+  subtitleCues:
+  - text: A graphics processing unit consists of several important parts that work together to process graphics
+    startTime: 0
+    endTime: 4
+  - text: First, the GPU core is the main processing unit. It performs calculations needed to process images and graphics
+    startTime: 4
+    endTime: 9
+  - text: Second, CUDA cores or stream processors handle multiple calculations at the same time. They help improve processing speed
+    startTime: 9
+    endTime: 15
+  - text: Third, video memory, also called VRAM, stores graphical data such as textures, images, and frames
+    startTime: 15
+    endTime: 21
+  - text: Fourth, the memory controller manages the communication between the GPU and its video memory
+    startTime: 21
+    endTime: 26
+  - text: Another important part is the cooling system. It uses fans or heat sinks to remove heat and prevent the GPU from overheating
+    startTime: 26
+    endTime: 33
+  - text: Finally, the GPU board connects all these components and allows the graphics card to communicate with the computer. All these parts work together to provide smooth and efficient graphics performance
+    startTime: 33
+    endTime: 42
 --- !u!82 &2136697462
 AudioSource:
   m_ObjectHideFlags: 0

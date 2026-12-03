@@ -34,9 +34,14 @@ public class SceneNavigation : MonoBehaviour
         SceneManager.LoadScene("SettingsScene");
     }
 
-    // CPU Lesson Navigation
     public void OpenCPULessonScene()
     {
         SceneManager.LoadScene("CPULessonScene");
+    }
+
+    // CPU AR Scene Navigation
+    public void OpenCPUARScene()
+    {
+        SceneManager.LoadScene("CPUARScene");
     }
 }

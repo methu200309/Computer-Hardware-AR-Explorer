@@ -5611,6 +5611,8 @@ GameObject:
   - component: {fileID: 1954749785}
   - component: {fileID: 1954749786}
   - component: {fileID: 1954749787}
+  - component: {fileID: 1954749788}
+  - component: {fileID: 1954749789}
   m_Layer: 0
   m_Name: SceneManagerObject
   m_TagString: Untagged
@@ -5657,6 +5659,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e75cdab2e0d72fd48a97047ce5b0f1df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
+--- !u!114 &1954749788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954749784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09092f72fef64244e95009b6bb270c85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MyProgressManager
+  homeCanvas: {fileID: 746431615}
+  myProgressButton: {fileID: 23015047}
+--- !u!114 &1954749789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954749784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66abdbf5a4df3bb46a62fe6bd914278a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuizSelectorManager
+  homeCanvas: {fileID: 746431615}
+  takeQuizButton: {fileID: 100157627}
+  menuQuizButton: {fileID: 1805744023}
+  preQuizSceneName: PreQuizScene
+  postQuizSceneName: PostQuizScene
 --- !u!1 &2005945737
 GameObject:
   m_ObjectHideFlags: 0

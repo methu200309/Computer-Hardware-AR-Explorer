@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -62,6 +61,7 @@ public class UIGradient : BaseMeshEffect
         }
     }
 
+#if UNITY_EDITOR
     protected override void OnValidate()
     {
         base.OnValidate();
@@ -71,4 +71,5 @@ public class UIGradient : BaseMeshEffect
             graphic.SetVerticesDirty();
         }
     }
+#endif
 }

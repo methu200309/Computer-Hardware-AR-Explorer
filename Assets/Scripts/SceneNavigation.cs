@@ -24,11 +24,6 @@ public class SceneNavigation : MonoBehaviour
         SceneManager.LoadScene("PostQuizScene");
     }
 
-    public void OpenGPULessonScene()
-    {
-        SceneManager.LoadScene("GPULessonScene 1");
-    }
-
     public void OpenSettingsScene()
     {
         SceneManager.LoadScene("SettingsScene");
@@ -39,9 +34,58 @@ public class SceneNavigation : MonoBehaviour
         SceneManager.LoadScene("CPULessonScene");
     }
 
-    // CPU AR Scene Navigation
     public void OpenCPUARScene()
     {
         SceneManager.LoadScene("CPUARScene");
+    }
+
+    public void OpenGPULessonScene()
+    {
+        SceneManager.LoadScene("GPULessonScene");
+    }
+
+    public void OpenGPUARScene()
+    {
+        SceneManager.LoadScene("GPUARScene");
+    }
+
+    public void OpenRAMLessonScene()
+    {
+        SceneManager.LoadScene("RAMLessonScene");
+    }
+
+    public void OpenRAMARScene()
+    {
+        SceneManager.LoadScene("RAMARScene");
+    }
+
+    public void OpenMotherboardLessonScene()
+    {
+        SceneManager.LoadScene("MotherboardLessonScene");
+    }
+
+    public void OpenMotherboardARScene()
+    {
+        SceneManager.LoadScene("MotherboardARScene");
+    }
+
+    public void OpenSSDLessonScene()
+    {
+        SceneManager.LoadScene("SSDLessonScene");
+    }
+
+    public void OpenSSDARScene()
+    {
+        SceneManager.LoadScene("SSDARScene");
+    }
+
+    public void OpenPSULessonScene()
+    {
+        SceneManager.LoadScene("PSULessonScene");
+    }
+
+    public void OpenPSUARScene()
+    {
+        SceneManager.LoadScene("PSUARScene");
     }
 }

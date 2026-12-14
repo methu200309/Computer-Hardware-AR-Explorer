@@ -1,4 +1,4 @@
-
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 using System.IO;
@@ -57,3 +57,4 @@ public static class RoundedSpriteGenerator
         Debug.Log("RoundedCard.png generated successfully!");
     }
 }
+#endif

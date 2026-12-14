@@ -44,6 +44,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CPUARScene.unity
     guid: 2bb1810ded25bff4a910d358bbc087ac
+  - enabled: 1
+    path: Assets/Scenes/GPUARScene.unity
+    guid: 45e5ad3f9c105ba44abe3c7e3cd34a8b
+  - enabled: 1
+    path: Assets/Scenes/RAMARScene.unity
+    guid: 5d3ea3e811624c04383d3aecdc276b3b
+  - enabled: 1
+    path: Assets/Scenes/MotherboardARScene.unity
+    guid: e7e47a5652f49644f93a8d3db5f42ade
+  - enabled: 1
+    path: Assets/Scenes/SSDARScene.unity
+    guid: f61a5aaca79904c43930ae9f3b0132e8
+  - enabled: 1
+    path: Assets/Scenes/PSUARScene.unity
+    guid: 02490c81ec9238d4399c9eaf426231da
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 2327416a295370d428aa9e325ca60061, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
